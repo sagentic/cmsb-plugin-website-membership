@@ -2,6 +2,14 @@
 
 All notable changes to the Website Membership Admin plugin will be documented in this file.
 
+## Version 1.02 (2026-12-11)
+
+### CMS Builder 4.0
+
+-   Read-only pages (dashboard, lists, forms, help) are registered with `allowGetWithParams`, so links and bookmarks to them open again under CMS Builder 4.0 instead of showing its "Run this plugin action?" page (Dashboard, Settings, Help, and the Email Templates and Code Generator menu links)
+-   Checked against CMS Builder 4.0: sign-in, sign-up and profile code use the 4.0 compatibility layer for Website Membership 1.14, and the accounts lookups read the password column directly
+-   Works on CMS Builder 3.84 and 4.0
+
 ## Version 1.01 (2026-01-27)
 
 ### Changed

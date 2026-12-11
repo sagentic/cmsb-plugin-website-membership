@@ -2,7 +2,7 @@
 /*
 Plugin Name: Website Membership (Enhanced)
 Description: Website membership functions for user sign-up, password reminder, login, user specific content, and login only content. Enhanced with Admin UI.
-Version: 1.01
+Version: 1.02
 CMS Version Required: 3.50
 Requires at least: 3.12
 Required System Plugin: true
@@ -23,7 +23,7 @@ Enhancements by Sagentic Web Design:
 // All settings are now managed through the Admin UI at Plugins > Website Membership > Settings
 
 $GLOBALS['WEBSITE_MEMBERSHIP_PLUGIN']  = true;
-$GLOBALS['WEBSITE_MEMBERSHIP_VERSION'] = '1.01';
+$GLOBALS['WEBSITE_MEMBERSHIP_VERSION'] = '1.02';
 $GLOBALS['WEBSITE_MEMBERSHIP_ORIGINAL_VERSION'] = '1.14'; // Base version this fork is based on
 
 // Load helper functions
@@ -41,13 +41,13 @@ if (defined('IS_CMS_ADMIN')) {
 	require_once __DIR__ . '/websiteMembership_admin.php';
 
 	// Register admin menu pages
-	pluginAction_addHandlerAndLink(t('Dashboard'), 'wsm_adminDashboard', 'admins');
-	pluginAction_addHandler('wsm_adminSettings', 'admins');
-	pluginAction_addHandler('wsm_adminHelp', 'admins');
+	pluginAction_addHandlerAndLink(t('Dashboard'), 'wsm_adminDashboard', 'admins', 'allowGetWithParams'); // GET is read-only: shows the dashboard. Changes need a post with the CSRF token
+	pluginAction_addHandler('wsm_adminSettings', 'admins', 'allowGetWithParams'); // GET is read-only: shows the settings form. Changes need a post with the CSRF token
+	pluginAction_addHandler('wsm_adminHelp', 'admins', 'allowGetWithParams'); // GET is read-only: shows the help page
 
 	// Legacy menu items (kept for backward compatibility)
-	pluginAction_addHandlerAndLink('Email Templates', 'wsm_plugin_menu_redirect_templates', 'admins');
-	pluginAction_addHandlerAndLink('Code Generator', 'wsm_plugin_menu_redirect_generator', 'admins');
+	pluginAction_addHandlerAndLink('Email Templates', 'wsm_plugin_menu_redirect_templates', 'admins', 'allowGet'); // GET is read-only: redirects to Email Templates
+	pluginAction_addHandlerAndLink('Code Generator', 'wsm_plugin_menu_redirect_generator', 'admins', 'allowGet'); // GET is read-only: redirects to the Code Generator
 }
 
 // add menu to code generator
