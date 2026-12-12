@@ -36,7 +36,7 @@ This is an enhanced fork of the websiteMembership plugin (v1.14) by InteractiveT
 
 ## Requirements
 
--   CMS Builder 3.50 or higher
+-   CMS Builder 3.84 or higher (CMS Builder 4.0 supported)
 -   PHP 8.0 or higher
 
 ---
